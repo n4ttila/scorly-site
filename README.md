@@ -63,7 +63,7 @@ Every factual claim in `privacy.html` is owed to a document in `scorly-spec`:
   **How much a synced library takes up** is `api/library.md`, *What an account may hold*, and
   `scorly-server`'s `library_counters`: `held_rows`, `held_bytes`, `written_day`, `written_rows`,
   `counted_day` (migrations `0006`–`0010`). That the monitoring shows them only as aggregates is the
-  scripts' rule (`scripts/dashboard/server-snapshot.mjs`, `monitor/SNAPSHOT.md`). Added 2026-11-28,
+  monitor's rule (`scorly-server` `monitor/src/sql.ts`, `monitor/SNAPSHOT.md`). Added 2026-11-28,
   when the usage-metering decision found the counters had shipped from 2026-11-17 without a line here.
   **A column added to `library_counters` is a line on this page.**
   **What sync carries** (*What sync carries*, the library exceptions under *Where it is held*) is
