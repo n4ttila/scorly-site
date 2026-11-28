@@ -60,6 +60,12 @@ Every factual claim in `privacy.html` is owed to a document in `scorly-spec`:
   (`scorly-server`'s schema), the daily removal of a deleted account's hashes and of a session 90 days unused (its cron), and the
   by-hand deletion `delete-account.html` promises (its `scripts/delete-account.sh`). Cloudflare's
   30-day recovery window is Cloudflare's, read 2026-10-05.
+  **How much a synced library takes up** is `api/library.md`, *What an account may hold*, and
+  `scorly-server`'s `library_counters`: `held_rows`, `held_bytes`, `written_day`, `written_rows`,
+  `counted_day` (migrations `0006`–`0010`). That the monitoring shows them only as aggregates is the
+  scripts' rule (`scripts/dashboard/server-snapshot.mjs`, `monitor/SNAPSHOT.md`). Added 2026-11-28,
+  when the usage-metering decision found the counters had shipped from 2026-11-17 without a line here.
+  **A column added to `library_counters` is a line on this page.**
   **What sync carries** (*What sync carries*, the library exceptions under *Where it is held*) is
   `api/library.md`'s kinds — checked field by field against `scorly-android`'s
   `sync/LibraryRecords.kt`, since a field added there is a field this page must name — and
