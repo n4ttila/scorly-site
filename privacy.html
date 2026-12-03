@@ -21,7 +21,7 @@
 
 <main>
 
-<p class="updated">Last updated 28 November 2026. This policy covers the Scorly app for Android, the
+<p class="updated">Last updated 3 December 2026. This policy covers the Scorly app for Android, the
 Scorly app for iPhone and iPad, and this website. Where the two apps differ, it says so.</p>
 
 <div class="card">
@@ -174,10 +174,13 @@ in Cloudflare R2, Cloudflare's storage service, in a bucket restricted to the sa
 jurisdiction. Everything travels between the app and the server encrypted. Cloudflare is a US
 company.
 Requests reach the server through Cloudflare's network, which sees the IP address a request comes
-from in order to answer it; Scorly's server does not record it. When a request fails, the server
-writes one line saying which kind of request it was, what went wrong, and which version of the app
-sent it — never who sent it, from where, or what it carried. Those lines are kept for seven days,
-so that a fault can be found before anyone has to report it.</p>
+from in order to answer it; Scorly's server does not record it. When a request fails, when part of
+one that succeeded fails, when the server ends a session to keep an account within its limits, or
+when a step of its nightly upkeep fails, the server writes a line saying what happened and, for a
+request, which kind of request it was and which version of the app sent it — never who sent it,
+from where, or what it carried. The nightly upkeep also writes how many accounts hold more than
+half of what they may: a count, never which accounts. Those lines are kept for seven days, so that
+a fault can be found before anyone has to report it.</p>
 
 <p>While a syncing app is open, it keeps a connection to the server, so that it hears within
 seconds that something changed on another of your devices and fetches it. The connection carries

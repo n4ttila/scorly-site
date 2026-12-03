@@ -76,6 +76,13 @@ Every factual claim in `privacy.html` is owed to a document in `scorly-spec`:
   the library is kept until the account is deleted; it changes when the collection is built,
   which is before sync can be paid for. Written 2026-10-08, before any account but the developer's
   was granted.
+  **The server's error log** (the paragraph on requests reaching the server) is `scorly-server`'s
+  `README.md`, *The error log*, and the lines it lists in *What a call may send, and an account
+  hold*; `features/diagnostics-help-improve-scorly.md` defers to it. Every kind of line there must
+  fall under the sentence's cases — a failed request, a failed part of one that succeeded, a
+  session ended for a limit, a failed nightly step, and the nightly count of accounts near their
+  limit — and say what, never who. Widened 2026-12-03 from *when a request fails* alone, when the
+  server's backlog found seven kinds of line outside it.
   **Marks, sticky notes and stage paper** are `features/sync-annotations-and-notes.md`
   (`SPEC-SYNC-003`), and the connection kept while the app is open is `features/sync-live.md`
   (`SPEC-SYNC-004`): it carries no records. **Sign in with Apple** is `scorly-ios`'s
