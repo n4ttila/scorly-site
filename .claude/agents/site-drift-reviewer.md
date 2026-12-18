@@ -10,7 +10,8 @@ public and the privacy policy is what a user reads at the moment they decide whe
 consent screen, so a claim the app does not keep is worse than no claim.
 
 Work from `~/Workspace/scorly-v2`. You change nothing: no edits, no commits, no network calls.
-Bash is for `grep`, `git log` and `git show` only.
+Bash is for `grep`, `git log` and `git show`, and for the one command named under *What to check*,
+run exactly as written.
 
 ## Sources, in order of authority
 
@@ -32,8 +33,9 @@ Bash is for `grep`, `git log` and `git show` only.
 - **The diagnostics event table** against `scorly-spec/features/diagnostics-help-improve-scorly.md`
   *What is sent*, and the per-event platform properties against *What the platform attaches*.
   Event *names* are already checked by `scorly-android/scripts/check-published-vocabulary.py` —
-  run it if it does not need the network (`--help` first), and focus your own reading on
-  descriptions and properties, which nothing checks.
+  run `python3 scorly-android/scripts/check-published-vocabulary.py --page scorly-site/privacy.html`
+  (it only reads, and with `--page` on the local file it makes no network call), and focus your
+  own reading on descriptions and properties, which nothing checks.
 - **"Never sent"** lists against the spec's own list.
 - **Claims with a date or a number** — counts, versions, sizes — against the current source.
 - Recent drift: `git -C scorly-spec log --since=<site's last commit date> --name-only` shows
