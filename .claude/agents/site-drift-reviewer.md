@@ -1,6 +1,6 @@
 ---
 name: site-drift-reviewer
-description: Checks every factual claim on scorlyapp.com (index.html, privacy.html, sample-scores.html) against scorly-spec and what the Android app actually does, and reports where they disagree. Use before a release, after a spec change touching diagnostics, backup, sign-in or what the app can do, or when asked whether the site is still true. Read-only.
+description: Checks every factual claim on scorlyapp.com (index.html, privacy.html, delete-account.html, sample-scores.html) against scorly-spec and what the Android and iOS apps and the server actually do, and reports where they disagree. Use before a release, after a spec change touching diagnostics, backup, sign-in, sync or what the app can do, or when asked whether the site is still true. Read-only.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
@@ -17,16 +17,18 @@ Bash is for `grep`, `git log` and `git show` only.
 1. `scorly-site/README.md` — lists which spec document each part of `privacy.html` is owed to.
    Read it first; it is the map.
 2. `scorly-spec/` — `features/`, `adr/`, `product/`. What the app is meant to do.
-3. `scorly-android/` — what it does. Use it to confirm a spec claim is shipped (feature record
-   `status` in `docs/features/`, the code) rather than only specced. `docs/backlog.md` tells you
-   what is *not* built yet.
+3. `scorly-android/`, `scorly-ios/` and `scorly-server/` — what they do. Use them to confirm a
+   spec claim is shipped (feature record `status` in each app's `docs/features/`, the code)
+   rather than only specced; the README names the code a claim rests on. Each app's
+   `docs/backlog.md` tells you what is *not* built yet.
 
 ## What to check
 
 - **Every factual sentence** on each page: what the app does, what it stores, what leaves the
   device, where backups go and under what scope and folder name, what signing out does,
-  consent rules, platform and form factor, availability on Google Play, pricing (paid sync is
-  unbuilt — anything implying it exists is drift).
+  consent rules, platform and form factor, availability on Google Play and the App Store,
+  sync (each claim against the spec document `scorly-site/README.md` maps it to), pricing
+  (sync is not on sale — a claim that it can be bought today is drift).
 - **The diagnostics event table** against `scorly-spec/features/diagnostics-help-improve-scorly.md`
   *What is sent*, and the per-event platform properties against *What the platform attaches*.
   Event *names* are already checked by `scorly-android/scripts/check-published-vocabulary.py` —
