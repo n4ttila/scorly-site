@@ -32,8 +32,9 @@
 
 <main>
 
-<p class="updated">Last updated 8 December 2026. This policy covers the Scorly app for Android, the
-Scorly app for iPhone and iPad, and this website. Where the two apps differ, it says so.</p>
+<p class="updated">Last updated 25 December 2026. This policy covers the Scorly app for Android, the
+Scorly app for iPhone and iPad, this website, and the web pages for shared links at
+share.scorlyapp.com. Where the two apps differ, it says so.</p>
 
 <div class="card">
   <h3>The short version</h3>
@@ -43,7 +44,8 @@ Scorly app for iPhone and iPad, and this website. Where the two apps differ, it 
   titles, no file names and nothing you have typed; and <strong>sync</strong>, which holds who you
   are — your name and email address — and, once you start it, your library: the score files and
   what describes them, your tags and setlists, your annotations, sticky notes and stage paper, on
-  Scorly's server in the EU. There is no advertising, no tracking, no profile, and nothing is sold
+  Scorly's server in the EU. On the web, the form for reporting a shared link keeps what you
+  write in it, with your name and email address if you give them. There is no advertising, no tracking, no profile, and nothing is sold
   or shared for anyone else's purposes.</p>
 </div>
 
@@ -102,7 +104,7 @@ requires it.</p>
 
 <p>Sync keeps your library the same on every device you have. It is in testing, by invitation, on
 Android and on iPhone and iPad: the apps show it only to testers, and the server decides which
-accounts may use it. Signing in is the only place Scorly asks who you are: it is never required, and nothing
+accounts may use it. Signing in is the only place the app asks who you are: it is never required, and nothing
 else in the app depends on it.</p>
 
 <p>On Android you sign in with Google; on iPhone and iPad, with Google or with Apple. Either way
@@ -350,13 +352,73 @@ was already sent</strong> for that installation. Reinstalling the app also start
 a new identifier, and so does restoring your device from a backup or moving to a new one: the
 choice belongs to the device you made it on.</p>
 
+<h2>Shared links, and reporting one</h2>
+
+<p>Sharing sheet music by link is being built, and is not available yet: nobody can make a link.
+Its web pages come first, at <strong>share.scorlyapp.com</strong>: the page a link leads to, and a
+form for reporting what a link holds. Neither needs an account, and what is said of them here
+applies from the day they are online. What a link holds, and for how long, will be described here
+before the first one can be made.</p>
+
+<h3>If you open a link</h3>
+
+<p>The web page is the same for every link. It does not look up which link you opened, and keeps no
+record that you did. It sets no cookies, loads nothing from anywhere else, and runs no
+analytics.</p>
+
+<p>A version of Scorly that can open links asks the server what the link holds. It sends the
+link's code, which version of Scorly is asking, and what any app's request says of the device,
+which can include its model and system version. That request does not say who you are, and the
+server keeps nothing from it about you or your device. If you are signed in to sync, the app first
+asks, as your account, for the links you made yourself, so that it can open your own; that request
+does not say which link you opened.</p>
+
+<p>Both reach Scorly's server through Cloudflare's network, as sync does. Cloudflare sees the IP
+address a request comes from in order to answer it; Scorly's server does not record it. To stop a
+flood, requests from the app and notices sent with the form are counted by IP address for a minute
+at a time, and the count is not kept. A request that fails may leave the same line as one of sync's:
+what happened, never who sent it, kept for seven days.</p>
+
+<h3>If you report a link</h3>
+
+<p>Anyone can send a notice about a link with the form. What is kept is what you put in it:</p>
+
+<ul>
+  <li><strong>Which link it is about.</strong> The link's address itself is not kept, because it
+    would open the link, and it is taken out of your explanation too. The notice keeps the server's
+    own identifier for the link, or that no link was found.</li>
+  <li><strong>The reason</strong> you chose, <strong>your explanation</strong>, and the
+    <strong>statements</strong> you ticked.</li>
+  <li><strong>Your name and email address</strong>, if you give them. A copyright notice needs
+    both; any other can be sent without them.</li>
+</ul>
+
+<p>The server adds a reference for the notice, when it came, that it came from the form, and when it
+was decided. It does not add your IP address or anything about your browser, and does not connect the notice to a
+Scorly account, even if you have one.</p>
+
+<p><strong>Who reads it</strong>: the person who makes Scorly, to decide about the link and to
+answer you. The person who made the link is not told who sent a notice, unless the law requires
+it.</p>
+
+<p><strong>Where, and for how long</strong>: in the same database as sync, run by Cloudflare as a
+processor and stored in the European Union. A notice is kept until it is decided and for one year
+after that, and is then deleted, with your name and email address. Cloudflare's own recovery
+copies of the database hold it for up to 30 days more.</p>
+
+<p><strong>If you gave an email address</strong>, we write to you there, from
+support@scorlyapp.com, when we have read your notice and when it is decided. Those
+messages and your replies are deleted at most a month after the notice is. A notice you send by email
+instead of the form is kept in our mailbox, for as long.</p>
+
 <h2>This website</h2>
 
 <p>scorlyapp.com is a set of static pages served by GitHub Pages. It sets no cookies, embeds
 nothing from anywhere else, and runs no analytics. GitHub records server logs, including visitors'
 IP addresses, as part of serving the pages; see the <a
 href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-rel="noopener">GitHub Privacy Statement</a>.</p>
+rel="noopener">GitHub Privacy Statement</a>. The pages at share.scorlyapp.com are not served by
+GitHub; they are described above.</p>
 
 <h2>Your rights</h2>
 
@@ -371,19 +433,25 @@ rel="noopener">GitHub Privacy Statement</a>.</p>
     account in Settings → Sync, or <a href="delete-account.html">without the app</a>.</li>
   <li><strong>Withdraw consent</strong> — the diagnostics switch, which also requests deletion of
     what was sent.</li>
+  <li><strong>A notice you sent about a link</strong> — ask us for a copy of it, or to correct it. You can
+    ask for its deletion too; where the law lets us keep it for its year, we tell you why.</li>
   <li><strong>Ask us</strong> — for anything the above does not cover, write to
     <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>.</li>
 </ul>
 
 <p>Where the GDPR applies, the legal basis for diagnostics is your consent, which you may withdraw
-at any time; backup and sync are carried out to perform the features you asked for. You have the right to
+at any time; backup and sync are carried out to perform the features you asked for. Notices about links are
+kept because the law requires a way to report illegal content (the EU's Digital Services Act),
+and for our legitimate interest in dealing with them properly and being able to show how we did;
+you may object to that second use. You have the right to
 complain to your local data protection authority.</p>
 
 <h2>Children</h2>
 
 <p>Scorly is a tool for reading sheet music and is not directed at children. Without signing in
-to sync, it collects nothing that would identify anyone, of any age; signing in is never needed to
-use the app.</p>
+to sync, the app collects nothing that would identify anyone, of any age; signing in is never
+needed to use it. On the web, the form for reporting a link takes a name and an email address from
+whoever chooses to give them.</p>
 
 <h2>Changes</h2>
 
@@ -396,7 +464,8 @@ your device will be described in the app before they take effect.</p>
 above. Everything — support, privacy questions, and any request under the
 rights listed here — goes to
 <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>, and is read by the person who
-writes the app.</p>
+writes the app. Mail to that address is forwarded by Porkbun to a mailbox at Google, in Gmail, and
+answered from there.</p>
 
 </main>
 

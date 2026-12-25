@@ -90,6 +90,14 @@ Every factual claim in `privacy.html` is owed to a document in `scorly-spec`:
   `docs/features/sync.md` and code: `AppleProvider.scopes` asks for the email only, so an Apple
   account has no name, and the iPhone's device name is `DriveIdentity.deviceName`, the same as
   backup's. Brought in 2026-11-05, before the iOS app's first build with sync went to review.
+- **the shared-links claims** (*Shared links, and reporting one*) are `api/sharing.md`, *Report* and
+  *The share host*, and `scorly-server`'s code: `src/reports.ts` (what a notice keeps, and
+  `forgetReports`, a year after it is decided), `src/sharehost.ts` and `src/noticeform.ts` (the
+  page looks up no link, and what the form asks), `src/index.ts` (`limiterOf`, `logFailure`). **Some
+  are kept by hand**: who reads a notice, that its sender is not named to the link's maker, and that
+  the emails go with it, which are `scorly-server`'s `docs/runbook/sharing.md`. Written 2026-12-25,
+  before `share.scorlyapp.com` answered for the first time. **What the page still owes when links
+  can be made** is listed in `scorly-server`'s `docs/features/sharing-by-link.md`, *The launch*.
 
 A claim here that the app does not keep is worse than no page at all: this is the document the
 user reads at the moment they are deciding whether to believe the consent screen.
