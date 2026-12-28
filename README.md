@@ -12,13 +12,14 @@ Pages from `main` at the repository root, with `CNAME` pointing it at the apex d
 | `index.html` | What Scorly is, and where to write about it |
 | `privacy.html` | What leaves the device, what never does, and the complete diagnostics event list |
 | `delete-account.html` | How to delete a sync account, in the app or by email, and what outlasts it. The URL Play's account-deletion field points at |
+| `terms.html` | The terms of sharing: what may be shared by link, how a report is handled, how a takedown is contested. Both apps link to it, and the server names its version |
 | `style.css` | Colour roles copied from `scorly-spec/design/tokens.md` (greyed-brown seed over cool neutrals, `ADR-012`) |
 | `sample-scores.html` | Fifteen public-domain scores for testers to import, and where they came from. `noindex`, and not linked from the homepage — the link is handed out with the test invitation |
 | `google-play-badge.png` | Google's own *Get it on Google Play* badge (English, 646×250, the clear space included), saved rather than hotlinked, unaltered, with Google's trademark line in the homepage footer as its brand rules ask. |
 | `app-store-badge.svg` | Apple's own *Download on the App Store* badge (black, US-UK), downloaded from developer.apple.com on 2026-11-05 when the iOS app went live, saved rather than hotlinked and unaltered. Set at the height of Google's visible badge, with Apple's trademark lines in the homepage footer |
 | `alternativeto-light.svg`, `alternativeto-dark.svg` | AlternativeTo's own *Listed on* badge, saved rather than hotlinked — its badge page says self-hosting is fine as long as the link still goes to the listing. Swapped by `prefers-color-scheme`; no script, no external reference inside either file |
 | `review/device-names.png` | A screenshot of the iOS app's restore list, showing backups labelled by device name. Linked from Apple's request for the user-assigned-device-name entitlement (2026-10-22), which wants a public screenshot while it is reviewed; not linked from any page. Remove it once Apple has answered |
-| `card-1.png` | The picture a chat or a social site draws beside a link to any of the four pages (their Open Graph tags), 1200×630. The same picture as a shared link's in the app: drawn by `scorly-server`'s `scripts/share-card.py --png`. A changed picture takes a new name, since a chat keeps one by its address. **Each page's `og:title` and `og:description` repeat its title and description: change them together** |
+| `card-1.png` | The picture a chat or a social site draws beside a link to any of the five pages (their Open Graph tags), 1200×630. The same picture as a shared link's in the app: drawn by `scorly-server`'s `scripts/share-card.py --png`. A changed picture takes a new name, since a chat keeps one by its address. **Each page's `og:title` and `og:description` repeat its title and description: change them together** |
 | `scorly-sample-scores.zip` | The pack itself, 2.4 MB. Twelve Mutopia PDFs and three JPEG renders of a Mutopia page, all **Public Domain**, each page saying so in its own footer |
 
 ## The title carries the words people type — revised 2026-09-22
@@ -111,6 +112,46 @@ check is on their side, and the failure it reports is about this page.
 
 Everything else in the list above is still prose against prose, and is only as good as the person
 changing it.
+
+## The terms of sharing are owed to the spec and to the server
+
+`terms.html` is what a sharer accepts before their first link and a recipient by *Add*
+(`SPEC-SHARE-001`, *Terms first* and *Decided*, 43). **It is legal text: no word of it changes without
+the user's yes.** Each claim is owed to:
+
+- **what a link does, carries, and that a copy is not recalled**: `scorly-spec`
+  `features/sharing-by-link.md`, *What a link carries*, *Making a link*, *The sharer's links*, and
+  `adr/ADR-028`. The first bullet repeats the sheet the apps show before the first link
+  (`scorly-android` `link_terms_what`): change them together;
+- **a report**: the same spec's *Moderation*; `scorly-server` `src/noticeform.ts` for what the form
+  asks; `docs/runbook/sharing.md` for what is done by hand, that its sender is not named among it;
+- **a takedown, the contest and the three**: *Moderation* again, `api/sharing.md`, *Takedown*, and
+  `scorly-server` `scripts/takedown.sql` (the 90 days), `src/takedowns.ts` (`STRIKES`, and what the
+  server does by itself), `src/links.ts` (the refusal of remembered files, the terms' check) and
+  migration `0024` (the files remembered). **The runbook's emails say the same in their own words**:
+  *final* there and here is the spec's *stands*. A change to one is a change to the other. **Kept by
+  hand**: that a contest sent in time stops the 90 days, which holds only once the operator has marked
+  it contested, as the runbook says;
+- **what a change of the terms does**: *Terms first*, and `api/sharing.md`, `PUT /links/terms`;
+- **four things are the user's answers of 2026-12-28 and stand in no spec yet**: the last three lines
+  of section 3 (Play's policy on user-generated content asks that the terms define what is
+  objectionable); *What you share stays yours* in section 2; that a contest comes from the account's
+  own address, and one from another still counts from the day it was sent; that switching sharing on
+  again is decided case by case. **Section 2's examples and its two reminders** are the page's own words.
+
+**The version at the top is what `scorly-server`'s `SHARING_TERMS` must say, letter for letter, from
+the day links can be made**; until then the live server has none. A change of substance takes a new date in both, and every
+sharer is asked again; a correction of wording moves *last updated* alone. The sections are numbered
+because email 3 of the runbook names the one a link broke: a new rule is added inside its section, and
+no number is given to another.
+
+**`scorlyapp.com/terms` is this same page** (*decided by the user, 2026-12-28*), since GitHub Pages serves
+a page without its `.html` too. The subscription's offer in both apps links there, so
+the terms of use sync owes come to this page as a part of their own, before the subscription is sold.
+They leave the sharing part's version alone.
+
+**On the day links can be made**, the sentence at the top that says nobody can make one goes. The
+version stays.
 
 ## The sample scores are public domain, and that was checked rather than assumed
 
