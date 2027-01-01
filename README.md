@@ -12,7 +12,7 @@ Pages from `main` at the repository root, with `CNAME` pointing it at the apex d
 | `index.html` | What Scorly is, and where to write about it |
 | `hu.html`, `de.html`, `es.html`, `ro.html` | The homepage in the app's other four languages, at `scorlyapp.com/hu` and so on. The stores' own text; see *The four language pages* below |
 | `robots.txt` | Allows everything and names the sitemap. `sample-scores.html` is deliberately not disallowed here: a crawler that may not fetch it never reads its `noindex` |
-| `sitemap.xml` | The five homepages, each with the other four as its alternates, and the privacy, terms and account-deletion pages. No `lastmod`, since a stale one is worse than none. **A new page is a new entry** |
+| `sitemap.xml` | The five homepages, each with the other four as its alternates, and the privacy, terms and account-deletion pages. No `lastmod`, since a stale one is worse than none. **A new page is a new entry**. Submitted to Google Search Console and Bing Webmaster Tools on 2027-01-01. Google's property is verified by a `google-site-verification` TXT record in the domain's DNS, and Bing's was imported from it: **keep that record** |
 | `privacy.html` | What leaves the device, what never does, and the complete diagnostics event list |
 | `delete-account.html` | How to delete a sync account, in the app or by email, and what outlasts it. The URL Play's account-deletion field points at |
 | `terms.html` | The terms of sharing: what may be shared by link, how a report is handled, how a takedown is contested. Both apps link to it, and the server names its version |
