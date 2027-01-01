@@ -202,15 +202,16 @@ figcaption strong { color: var(--on-surface); font-weight: 600; }
   border-radius: 20px;
 }
 
-/* --- The ink on the first picture ---
+/* --- The ink on the first picture, and full screen ---
 
    The pen writes on the hero's score as the page is scrolled: a red circle, a highlighter stroke,
-   then a sticky note, one after the other. The marks are drawn by this page, in the app's own
-   colours (scorly-spec/design/tokens.md); they are not part of the capture. See the README.
+   then a sticky note, one after the other. Then the reader goes full screen and its bar leaves. The
+   marks are drawn by this page, in the app's own colours (scorly-spec/design/tokens.md); they are
+   not part of the capture. See the README.
    No script: a browser without scroll timelines, or a visitor who asked for less motion, never
-   sees the ink and gets the picture alone.
+   sees any of it and gets the picture alone.
 
-   Each mark is drawn by the smaller of two measures, so that it is never drawn unseen and never
+   Each step is drawn by the smaller of two measures, so that it is never drawn unseen and never
    already there at the first paint:
    - seen: how far the picture has risen into the window (its own view timeline);
    - scrolled: how far the page has been scrolled at all. Where the whole tablet fits the first
@@ -241,13 +242,13 @@ figcaption strong { color: var(--on-surface); font-weight: 600; }
       pointer-events: none;
     }
 
-    .ink .pen, .ink .marker, .ink .note {
+    .ink .pen, .ink .marker, .ink .note, .device .bezel::after {
       --drawn: min(var(--ink-seen), var(--ink-scrolled));
-      /* Where the first measure counts from: a point 30% down the picture, the same for all three,
+      /* Where the first measure counts from: a point 30% down the picture, the same for all four,
          so that the order and the pauses hold whatever the window's shape. */
       --from: calc(10px + var(--score-h) * 0.3);
-      /* A hundredth of the window's height and no more than 9px, so that on a tall screen the
-         three are done while the whole tablet is still in view. */
+      /* A hundredth of the window's height and no more than 9px, so that on a tall screen all
+         are done while the whole tablet is still in view. */
       --u: min(1vh, 9px);
       animation: ink-seen 1ms linear both, ink-scrolled 1ms linear both;
       animation-timeline: --score, scroll(root);
@@ -269,16 +270,40 @@ figcaption strong { color: var(--on-surface); font-weight: 600; }
       transform: scale(calc(0.6 + 0.4 * var(--drawn)));
     }
 
-    /* The circle, a pause, the highlighter, a pause, the note. In each, the first pair is the
-       picture rising into the window and the second the page's own scroll. */
+    /* Entering full screen: the top tenth of the same spread, captured full screen, faded in over
+       the picture. It is all that changes: the page does not move, and the page count stays. */
+    .device .bezel::after {
+      content: "";
+      position: absolute;
+      inset: 10px 10px auto;
+      aspect-ratio: 2200 / 165;
+      background: url(img/two-pages-fullscreen.webp) 0 0 / 100% 100%;
+      border-radius: 14px 14px 0 0;
+      pointer-events: none;
+      opacity: var(--drawn);
+    }
+
+    /* An upright tablet shows the whole picture before anyone scrolls, and its top, where the bar is,
+       leaves the window first: there everything runs a little quicker. */
+    @media (min-width: 640px) and (max-width: 1100px) and (orientation: portrait) {
+      .ink .pen, .ink .marker, .ink .note, .device .bezel::after { --u: min(1vh, 6.5px); }
+    }
+
+    /* The circle, a pause, the highlighter, a pause, the note, a pause, full screen. In each, the
+       first pair is the picture rising into the window and the second the page's own scroll. The
+       last one ends while the bar is still in the window: a later one would go unseen. */
     .ink .pen {
-      animation-range: entry calc(var(--from) + 18vh) entry calc(var(--from) + 32vh), calc(var(--u) * 3) calc(var(--u) * 15);
+      animation-range: entry calc(var(--from) + 10vh) entry calc(var(--from) + 24vh), calc(var(--u) * 3) calc(var(--u) * 15);
     }
     .ink .marker {
-      animation-range: entry calc(var(--from) + 38vh) entry calc(var(--from) + 47vh), calc(var(--u) * 21) calc(var(--u) * 30);
+      animation-range: entry calc(var(--from) + 30vh) entry calc(var(--from) + 39vh), calc(var(--u) * 21) calc(var(--u) * 30);
     }
     .ink .note {
-      animation-range: entry calc(var(--from) + 53vh) entry calc(var(--from) + 60vh), calc(var(--u) * 36) calc(var(--u) * 43);
+      animation-range: entry calc(var(--from) + 45vh) entry calc(var(--from) + 52vh), calc(var(--u) * 36) calc(var(--u) * 43);
+    }
+
+    .device .bezel::after {
+      animation-range: entry calc(var(--from) + 57vh) entry calc(var(--from) + 63vh), calc(var(--u) * 48) calc(var(--u) * 54);
     }
 
     @keyframes ink-seen { from { --ink-seen: 0; } to { --ink-seen: 1; } }

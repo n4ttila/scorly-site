@@ -68,6 +68,7 @@ Each is cut from the whole capture, width × height at left, top, so that no sta
 | File | From | Scene | Cut |
 |---|---|---|---|
 | `two-pages-1200.webp`, `two-pages-2200.webp` | iPad | The Beethoven sonata's first spread, landscape | whole |
+| `two-pages-fullscreen.webp` | iPad | The same spread, full screen | the top tenth: 2752×206 at 0, 0 |
 | `annotations.webp` | iPad | The Étude, annotating | 1300×1430 at 450, 1300 |
 | `sticky-note.webp` | iPad | The Étude, its note open | 1200×1320 at 750, 1400 |
 | `setlist.webp` | Android | *Spring recital*, locked, dark | 1330×1463 at 198, 40 |
@@ -95,13 +96,32 @@ capture, unaltered.
 26, Firefox before 159) and a visitor who asked for reduced motion never see the ink: they get the
 picture alone, which is the page as it was. Checked 2027-01-01 in Chromium at 1440×900, 768×1024
 and 375×812, and in Safari on the iPad Pro 13-inch simulator, iOS 26.5, scrolled by touch.
+The timing below is later the same day's: full screen was added, and the three marks start a little
+earlier to leave it room.
 
 **It is tied to the scroll, not to a clock**: a fast flick draws all three in quick succession, and
 the pauses show only in a slow scroll.
 
+**Then the reader goes full screen**: after the note the bar leaves the top of the picture. The user
+chose it from two moving trials, this order and the bar first (2027-01-01). **Ink first is the app's
+own order**: *Annotate* is on the bar, so nothing can be drawn full screen, while what was drawn stays
+on the page.
+
+- **It is a real capture**, `two-pages-fullscreen.webp`, from the recipe under *The pictures* with the launch
+  argument `-reader.fullscreen YES`. In the app the page neither moves nor changes size, the page
+  count stays, and the trailing buttons close into one that brings the bar back. So only the top tenth of the
+  picture differs, and only that tenth is laid over it: 2200×165, 3 KB, scaled from the whole capture
+  first and cut after, so that it lies on the picture to the pixel.
+- **It is in `home.css` alone**, a `::after` on `.bezel`, with nothing in the five pages. A browser that never
+  shows it does not fetch it either.
+- **The bar is at the top, which leaves the window first**, and that set the timing: full screen has to be done
+  while the bar is still in view. So the marks begin 8vh earlier than they first did, and on an upright tablet
+  the whole sequence takes 28% less scrolling. Measured in Chromium at thirteen window sizes from 375×667 to
+  1920×1080, the bar is always in the window when it goes. A change to a pause is measured again.
+
 **The marks' places are the picture's**, in a frame of 1600×1200 over `two-pages-*.webp`. A new hero
 capture whose music sits elsewhere owes new coordinates in all five pages, or the circle lands on
-nothing. How each mark is timed, and why by two measures, is in `home.css` above the rules.
+nothing, and a new `two-pages-fullscreen.webp`. How each mark is timed, and why by two measures, is in `home.css` above the rules.
 
 ## The title carries the words people type — revised 2026-09-22
 
