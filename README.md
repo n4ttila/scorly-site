@@ -78,6 +78,31 @@ They show the apps in English on every page. **They go stale with the apps**: a 
 of these screens owes a new picture. Keep the file's name and size, or change `width` and `height` in
 the five pages with it.
 
+### The ink on the first picture — 2027-01-01
+
+As the page is scrolled, three marks appear on the hero's score, one after the other with a pause
+between: a red circle round *Allegro.*, a highlighter stroke over bars 9 and 10, and a sticky note
+on the right-hand page. The user chose it from four moving trials, and set the order and the pauses.
+
+**The marks are drawn by the page, not captured from the app.** They are an `<svg class="ink">`
+laid over the picture in each of the five pages, and `home.css` draws them. Their colours are the
+app's, from `scorly-spec/design/tokens.md`: `annotation-red`, `annotation-orange` at
+`annotation-highlighter-alpha` (the app has no yellow ink), and the yellow note's ground and its own
+ink. The note's words are the ones in `sticky-note.webp`. The picture under them is still the
+capture, unaltered.
+
+**Still no script.** The motion is CSS scroll-driven animation. A browser without it (Safari before
+26, Firefox before 159) and a visitor who asked for reduced motion never see the ink: they get the
+picture alone, which is the page as it was. Checked 2027-01-01 in Chromium at 1440×900, 768×1024
+and 375×812, and in Safari on the iPad Pro 13-inch simulator, iOS 26.5, scrolled by touch.
+
+**It is tied to the scroll, not to a clock**: a fast flick draws all three in quick succession, and
+the pauses show only in a slow scroll.
+
+**The marks' places are the picture's**, in a frame of 1600×1200 over `two-pages-*.webp`. A new hero
+capture whose music sits elsewhere owes new coordinates in all five pages, or the circle lands on
+nothing. How each mark is timed, and why by two measures, is in `home.css` above the rules.
+
 ## The title carries the words people type — revised 2026-09-22
 
 `index.html`'s title was *Scorly — sheet music on a tablet*, which describes the app accurately
