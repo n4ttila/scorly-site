@@ -1,6 +1,6 @@
 ---
 name: site-drift-reviewer
-description: Checks every factual claim on scorlyapp.com (index.html, privacy.html, delete-account.html, sample-scores.html) against scorly-spec and what the Android and iOS apps and the server actually do, and reports where they disagree. Use before a release, after a spec change touching diagnostics, backup, sign-in, sync or what the app can do, or when asked whether the site is still true. Read-only.
+description: Checks every factual claim on scorlyapp.com (index.html and its four translations hu.html, de.html, es.html, ro.html; privacy.html, delete-account.html, sample-scores.html) against scorly-spec and what the Android and iOS apps and the server actually do, and reports where they disagree. Use before a release, after a spec change touching diagnostics, backup, sign-in, sync or what the app can do, or when asked whether the site is still true. Read-only.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
@@ -36,6 +36,14 @@ run exactly as written.
   run `python3 scorly-android/scripts/check-published-vocabulary.py --page scorly-site/privacy.html`
   (it only reads, and with `--page` on the local file it makes no network call), and focus your
   own reading on descriptions and properties, which nothing checks.
+- **The four language pages** (`hu.html`, `de.html`, `es.html`, `ro.html`) against
+  `scorly-android/docs/play-listing.md`, *The four languages*: their body is that text word for
+  word, so a sentence that differs is drift in one of the two. Two differences are meant: the
+  first sentence names Android, iPad and iPhone where the listing says tablets, and the listing's
+  *free, in full* line is left out. What was written for the site alone is listed in
+  `scorly-site/README.md`, *The four language pages*. Their claims are the English
+  homepage's and the listing's; check each once, and the price (*free*, *no purchase*, the
+  JSON-LD block's price of 0) on all five homepages.
 - **"Never sent"** lists against the spec's own list.
 - **Claims with a date or a number** — counts, versions, sizes — against the current source.
 - Recent drift: `git -C scorly-spec log --since=<site's last commit date> --name-only` shows

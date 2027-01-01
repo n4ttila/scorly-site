@@ -144,6 +144,10 @@ footer a { margin-right: 16px; }
 
 .legal { margin: 12px 0 0; font-size: 0.85rem; }
 
+/* The homepage in its five languages, each named in its own. On the homepage and
+   its four translations only: the other pages are English alone. */
+.langs { margin: 12px 0 0; }
+
 /* AlternativeTo's badge, saved here rather than hotlinked — the site says either
    is fine, and this repository loads nothing from another host. Below the Play
    badge and smaller than it: it says where else Scorly is listed, not where to get it. */

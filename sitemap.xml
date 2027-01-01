@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://scorlyapp.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scorlyapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://scorlyapp.com/hu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://scorlyapp.com/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://scorlyapp.com/es"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://scorlyapp.com/ro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scorlyapp.com/"/>
+  </url>
+  <url>
+    <loc>https://scorlyapp.com/hu</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scorlyapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://scorlyapp.com/hu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://scorlyapp.com/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://scorlyapp.com/es"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://scorlyapp.com/ro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scorlyapp.com/"/>
+  </url>
+  <url>
+    <loc>https://scorlyapp.com/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scorlyapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://scorlyapp.com/hu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://scorlyapp.com/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://scorlyapp.com/es"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://scorlyapp.com/ro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scorlyapp.com/"/>
+  </url>
+  <url>
+    <loc>https://scorlyapp.com/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scorlyapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://scorlyapp.com/hu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://scorlyapp.com/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://scorlyapp.com/es"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://scorlyapp.com/ro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scorlyapp.com/"/>
+  </url>
+  <url>
+    <loc>https://scorlyapp.com/ro</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scorlyapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://scorlyapp.com/hu"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://scorlyapp.com/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://scorlyapp.com/es"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://scorlyapp.com/ro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://scorlyapp.com/"/>
+  </url>
+  <url>
+    <loc>https://scorlyapp.com/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://scorlyapp.com/terms.html</loc>
+  </url>
+  <url>
+    <loc>https://scorlyapp.com/delete-account.html</loc>
+  </url>
+</urlset>

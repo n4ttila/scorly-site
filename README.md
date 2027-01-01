@@ -10,6 +10,9 @@ Pages from `main` at the repository root, with `CNAME` pointing it at the apex d
 | | |
 |---|---|
 | `index.html` | What Scorly is, and where to write about it |
+| `hu.html`, `de.html`, `es.html`, `ro.html` | The homepage in the app's other four languages, at `scorlyapp.com/hu` and so on. The stores' own text; see *The four language pages* below |
+| `robots.txt` | Allows everything and names the sitemap. `sample-scores.html` is deliberately not disallowed here: a crawler that may not fetch it never reads its `noindex` |
+| `sitemap.xml` | The five homepages, each with the other four as its alternates, and the privacy, terms and account-deletion pages. No `lastmod`, since a stale one is worse than none. **A new page is a new entry** |
 | `privacy.html` | What leaves the device, what never does, and the complete diagnostics event list |
 | `delete-account.html` | How to delete a sync account, in the app or by email, and what outlasts it. The URL Play's account-deletion field points at |
 | `terms.html` | The terms of sharing: what may be shared by link, how a report is handled, how a takedown is contested. Both apps link to it, and the server names its version |
@@ -19,7 +22,7 @@ Pages from `main` at the repository root, with `CNAME` pointing it at the apex d
 | `app-store-badge.svg` | Apple's own *Download on the App Store* badge (black, US-UK), downloaded from developer.apple.com on 2026-11-05 when the iOS app went live, saved rather than hotlinked and unaltered. Set at the height of Google's visible badge, with Apple's trademark lines in the homepage footer |
 | `alternativeto-light.svg`, `alternativeto-dark.svg` | AlternativeTo's own *Listed on* badge, saved rather than hotlinked — its badge page says self-hosting is fine as long as the link still goes to the listing. Swapped by `prefers-color-scheme`; no script, no external reference inside either file |
 | `review/device-names.png` | A screenshot of the iOS app's restore list, showing backups labelled by device name. Linked from Apple's request for the user-assigned-device-name entitlement (2026-10-22), which wants a public screenshot while it is reviewed; not linked from any page. Remove it once Apple has answered |
-| `card-1.png` | The picture a chat or a social site draws beside a link to any of the five pages (their Open Graph tags), 1200×630. The same picture as a shared link's in the app: drawn by `scorly-server`'s `scripts/share-card.py --png`. A changed picture takes a new name, since a chat keeps one by its address. **Each page's `og:title` and `og:description` repeat its title and description: change them together** |
+| `card-1.png` | The picture a chat or a social site draws beside a link to any of the nine pages (their Open Graph tags), 1200×630. The same picture as a shared link's in the app: drawn by `scorly-server`'s `scripts/share-card.py --png`. A changed picture takes a new name, since a chat keeps one by its address. **Each page's `og:title` and `og:description` repeat its title and description: change them together** |
 | `scorly-sample-scores.zip` | The pack itself, 2.4 MB. Twelve Mutopia PDFs and three JPEG renders of a Mutopia page, all **Public Domain**, each page saying so in its own footer |
 
 ## The title carries the words people type — revised 2026-09-22
@@ -37,6 +40,44 @@ Scorly ships no content at all.
 
 The `<meta name="description">` already carried both words and is unchanged. The `h1` and the
 tagline are unchanged too — they are read by someone who has already arrived.
+
+## The four language pages — added 2027-01-01
+
+`hu.html`, `de.html`, `es.html` and `ro.html` exist so that someone asking in their own language,
+a search engine or an AI assistant that searches for them, finds a page that says *kottaolvasó*,
+*Notenblatt-Reader*, *lector de partituras* or *cititor de partituri*. Before them every word on
+the site was English. The languages are the app's (`scorly-spec` `ADR-021`).
+
+**The text is the Play listing's, word for word**: `scorly-android` `docs/play-listing.md`, *The
+four languages*, which is iOS's. The tagline is its short description, the body its full
+description, with the headings out of capitals. **Two places differ**: the first sentence says *for
+Android, iPad and iPhone* where the listing says *for tablets*, and the listing's line *Scorly is
+free, in full* is left out, since *Where it is* says the price beside each store. So the pages carry two sections the English
+homepage does not, *Built for a musician who is standing up* and *What it deliberately does not
+do*. **A fix to the listing is a fix to the page, and the other way round.** Only the Hungarian has
+been read by a native speaker.
+
+**Written for the site, and in no listing**: the title and description; the platforms in the first
+sentence; the sentence pointing at the privacy policy; the two
+paragraphs under *Where it is*, which are `index.html`'s; the headings *Where it is* and
+*Support*; the trademark lines. The privacy policy and the other pages stay English, and each
+language page says so beside its link.
+
+**Each page has one address, written four times**: its canonical link, its `og:url`, its `url` in
+the JSON-LD block and its entry in `sitemap.xml`. The five homepages name each other in their
+`hreflang` links and in the row of languages in the footer; a sixth language is a line in all
+five, and in the sitemap.
+
+**The JSON-LD block** in the five homepages tells a crawler what Scorly is in the terms it indexes
+by: a `SoftwareApplication`, its platforms, both store links. Its `description` repeats the page's.
+It carries no rating, because there is none to carry, and it is data, not a script: the site still
+runs nothing.
+
+**The price is said on five pages and has an end.** *Free*, *no purchase* and the JSON-LD's price of
+0 stand on all five homepages. They change together on the day sync is sold.
+
+The store badges on the language pages are the English ones. Google and Apple both publish
+translated badges and prefer them on a translated page; nobody has fetched them.
 
 ## The policy is generated by hand from the spec, and must not drift from it
 
