@@ -28,7 +28,8 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#372821">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,117 +61,197 @@
 </script>
 </head>
 <body>
-<div class="page">
 
-<header>
-  <img class="logo" src="icon.svg" width="72" height="72" alt="">
-  <h1 class="wordmark">Scorly</h1>
-  <p class="tagline">Lies die PDF-Noten, die du schon hast. Markiere sie und spiele am Notenständer.</p>
+<header class="wrap bar">
+  <a class="brand" href="#top"><img src="icon.svg" width="36" height="36" alt="">Scorly</a>
+  <nav>
+    <a href="#what">Was die App kann</a>
+    <a href="mailto:support@scorlyapp.com">Support</a>
+  </nav>
 </header>
 
 <main>
 
-<p class="lede">Scorly ist ein Notenblatt-Reader für Android, iPad und iPhone. Du importierst die PDFs und Fotos
-der Noten, die du schon besitzt, bringst sie in die richtige Reihenfolge und liest sie beim
-Spielen vom Notenständer.</p>
+  <section class="wrap hero" id="top">
+    <p class="kicker">Notenblatt-Reader für PDF-Noten auf Android, iPad und iPhone</p>
+    <h1 class="long">Lies die PDF-Noten, die du schon hast. Markiere sie und spiele am Notenständer.</h1>
+    <p class="lede">Scorly ist ein Notenblatt-Reader für Android, iPad und iPhone. Du importierst die PDFs und
+      Fotos der Noten, die du schon besitzt, bringst sie in die richtige Reihenfolge und liest sie
+      beim Spielen vom Notenständer.</p>
+    <div class="get">
+      <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img class="play" src="google-play-badge.png" width="180" height="70" alt="Google Play"></a>
+      <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="apple" src="app-store-badge.svg" width="140" height="47" alt="App Store"></a>
+    </div>
+    <figure class="device">
+      <div class="bezel"><img src="img/two-pages-1200.webp" width="2200" height="1650"
+        srcset="img/two-pages-1200.webp 1200w, img/two-pages-2200.webp 2200w"
+        sizes="(min-width: 1168px) 1098px, calc(100vw - 70px)"
+        alt="Zwei Seiten nebeneinander"></div>
+      <figcaption><strong>Zwei Seiten nebeneinander.</strong> Schalte es ein, und ein ausreichend breiter
+        Bildschirm zeigt eine Doppelseite wie eine einzige Seite; einmal Umblättern bewegt beide.</figcaption>
+    </figure>
+  </section>
 
-<p>Die App ist kein Katalog und verkauft keine Noten. Alles in deiner Bibliothek ist dort, weil du
-es hineingelegt hast.</p>
+  <section class="features" id="what">
+    <div class="wrap">
 
-<div class="get">
-  <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img
-    src="google-play-badge.png" width="200" height="77" alt="Google Play"></a>
-  <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="app-store"
-    src="app-store-badge.svg" width="156" height="52" alt="App Store"></a>
-</div>
+    <div class="split lead">
+      <h2 class="title">Was die App kann</h2>
+      <div class="first">
+        <h3>Lesen statt Stöbern.</h3>
+        <p>Vollbild, der Bildschirm bleibt an, und umgeblättert wird per Fingertipp, Tastatur oder
+          Bluetooth-Pedal.</p>
+      </div>
+    </div>
 
-<h2>Was die App kann</h2>
+    <div class="cards">
+      <article class="card">
+        <img class="shot" src="img/annotations.webp" width="1040" height="1144" loading="lazy"
+          alt="Markierungen">
+        <div class="item">
+          <h3>Markierungen.</h3>
+          <p>Stift, Textmarker und Radierer: auf die Seite geschrieben und neben ihr gespeichert. Die
+            importierte Datei wird nie verändert.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="img/sticky-note.webp" width="1040" height="1144" loading="lazy"
+          alt="Haftnotizen">
+        <div class="item">
+          <h3>Haftnotizen.</h3>
+          <p>Hefte eine Haftnotiz genau an die Stelle der Seite, um die es geht, schreibe oder tippe
+            darauf und schließe sie zu einem Zeichen, das klein genug ist, um im Notentext zu
+            stehen.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="img/setlist.webp" width="1040" height="1144" loading="lazy"
+          alt="Setlisten">
+        <div class="item">
+          <h3>Setlisten.</h3>
+          <p>Bringe Stücke in die Reihenfolge, die du willst, spiele sie in einem Zug durch und
+            sperre eine Setlist, damit sie auf der Bühne nicht versehentlich geändert wird. Jede
+            Setlist hat ihren eigenen Bühnenzettel für die Reihenfolge, die Kürzungen oder das
+            Programm, das dir in die Hand gedrückt wurde.</p>
+        </div>
+      </article>
+    </div>
 
-<ul>
-  <li><strong>Deine Bibliothek, auf deinem Gerät.</strong> Importiere PDFs und Fotos, scanne Seiten mit der Kamera oder sende eine Partitur aus einer
-    anderen App an Scorly. Jede Datei wird in den eigenen Speicher der App kopiert, sodass nichts
-    kaputtgeht, wenn du deinen Download-Ordner aufräumst oder eine Datei verschiebst.</li>
-  <li><strong>Tags.</strong> Gruppiere Stücke auf deine Art – die Stücke für eine Hochzeit, das Dienstagstrio, was du noch
-    lernst – und filtere die Bibliothek oder deine Setlisten mit einem Fingertipp.</li>
-  <li><strong>Lesen statt Stöbern.</strong> Vollbild, der Bildschirm bleibt an, und umgeblättert wird per Fingertipp, Tastatur oder
-    Bluetooth-Pedal.</li>
-  <li><strong>Zwei Seiten nebeneinander.</strong> Schalte es ein, und ein ausreichend breiter Bildschirm zeigt eine Doppelseite wie eine einzige
-    Seite; einmal Umblättern bewegt beide.</li>
-  <li><strong>Markierungen.</strong> Stift, Textmarker und Radierer: auf die Seite geschrieben und neben ihr gespeichert. Die
-    importierte Datei wird nie verändert.</li>
-  <li><strong>Haftnotizen.</strong> Hefte eine Haftnotiz genau an die Stelle der Seite, um die es geht, schreibe oder tippe darauf
-    und schließe sie zu einem Zeichen, das klein genug ist, um im Notentext zu stehen.</li>
-  <li><strong>Leere Notenzeilen.</strong> Beginne eine Partitur auf leerem Notenpapier oder füge einer vorhandenen eine Seite hinzu und
-    schreibe die Musik selbst hinein.</li>
-  <li><strong>Setlisten.</strong> Bringe Stücke in die Reihenfolge, die du willst, spiele sie in einem Zug durch und sperre eine
-    Setlist, damit sie auf der Bühne nicht versehentlich geändert wird. Jede Setlist hat ihren
-    eigenen Bühnenzettel für die Reihenfolge, die Kürzungen oder das Programm, das dir in die Hand
-    gedrückt wurde.</li>
-  <li><strong>Eine Sicherung zum Anfassen.</strong> Exportiere deine ganze Bibliothek als eine einzige Datei oder lass sie nach einem Zeitplan
-    deiner Wahl in deinem eigenen Google Drive sichern.</li>
-</ul>
+    <div class="split library">
+      <div class="stack">
+        <div class="item">
+          <h3>Deine Bibliothek, auf deinem Gerät.</h3>
+          <p>Importiere PDFs und Fotos, scanne Seiten mit der Kamera oder sende eine Partitur aus
+            einer anderen App an Scorly. Jede Datei wird in den eigenen Speicher der App kopiert,
+            sodass nichts kaputtgeht, wenn du deinen Download-Ordner aufräumst oder eine Datei
+            verschiebst.</p>
+        </div>
+        <div class="item">
+          <h3>Tags.</h3>
+          <p>Gruppiere Stücke auf deine Art&nbsp;– die Stücke für eine Hochzeit, das Dienstagstrio,
+            was du noch lernst&nbsp;– und filtere die Bibliothek oder deine Setlisten mit einem
+            Fingertipp.</p>
+        </div>
+      </div>
+      <figure class="plates">
+        <img class="shot" src="img/library.webp" width="1040" height="914" loading="lazy"
+          alt="Deine Bibliothek, auf deinem Gerät">
+        <img class="shot" src="img/book.webp" width="1040" height="914" loading="lazy"
+          alt="Deine Bibliothek, auf deinem Gerät">
+        <figcaption>Die App ist kein Katalog und verkauft keine Noten. Alles in deiner Bibliothek ist dort,
+          weil du es hineingelegt hast.</figcaption>
+      </figure>
+    </div>
 
-<div class="card">
-  <h3>Kein Konto nötig</h3>
-  <p>Bei Scorly gibt es keine Registrierung und kein Profil. Deine Noten können nirgendwohin
-  gelangen, wohin du sie nicht geschickt hast: Eine Sicherung geht in ein Cloud-Konto, das dir
-  bereits gehört, in einen Ordner, den du öffnen, nachzählen und löschen kannst. Die Diagnose ist
-  aus, bis du sie einschaltest, und wenn du sie ausschaltest, wird die Löschung des bereits
-  Gesendeten angefordert.
-  Die <a href="privacy.html">Datenschutzerklärung</a> (auf Englisch) sagt genau, was das Gerät
-  verlässt und wann.</p>
-</div>
+    <div class="pair">
+      <div class="item">
+        <h3>Leere Notenzeilen.</h3>
+        <p>Beginne eine Partitur auf leerem Notenpapier oder füge einer vorhandenen eine Seite hinzu
+          und schreibe die Musik selbst hinein.</p>
+      </div>
+      <div class="item">
+        <h3>Eine Sicherung zum Anfassen.</h3>
+        <p>Exportiere deine ganze Bibliothek als eine einzige Datei oder lass sie nach einem Zeitplan
+          deiner Wahl in deinem eigenen Google Drive sichern.</p>
+      </div>
+    </div>
 
-<h2>Gemacht für alle, die im Stehen spielen</h2>
+    </div>
+  </section>
 
-<p>Die App ist dafür gemacht, vor Publikum, im Dunkeln und ohne freie Hand benutzt zu werden. Die
-Bedienelemente sind groß genug, um sie ohne Hinsehen zu treffen, das dunkle Erscheinungsbild
-wurde zuerst gestaltet und nicht nachträglich ergänzt, und die Seite selbst ist es, die den
-Notenständer beleuchtet.</p>
+  <div class="band">
+    <div class="wrap four">
+    <section class="info">
+      <h2>Kein Konto nötig</h2>
+      <p>Bei Scorly gibt es keine Registrierung und kein Profil. Deine Noten können nirgendwohin
+        gelangen, wohin du sie nicht geschickt hast: Eine Sicherung geht in ein Cloud-Konto, das dir
+        bereits gehört, in einen Ordner, den du öffnen, nachzählen und löschen kannst. Die Diagnose
+        ist aus, bis du sie einschaltest, und wenn du sie ausschaltest, wird die Löschung des
+        bereits Gesendeten angefordert. Die <a href="privacy.html">Datenschutzerklärung</a> (auf
+        Englisch) sagt genau, was das Gerät verlässt und wann.</p>
+    </section>
+    <section class="info">
+      <h2>Was sie bewusst nicht kann</h2>
+      <p>Kein Metronom, kein Stimmgerät, keine Audiowiedergabe, keine Notenerkennung und kein
+        Transponieren. Keine Indizierung von Ordnern und keine Bearbeitung des Notentexts. Weniger
+        können, das aber zuverlässig, darum geht es: Eine Partitur, die sich nicht öffnet, würde vor
+        Publikum versagen.</p>
+    </section>
+    <section class="info">
+      <h2>Wo es Scorly gibt</h2>
+      <p>Scorly für Android gibt es <a
+        href="https://play.google.com/store/apps/details?id=com.scorlyapp.android">bei Google
+        Play</a>: kostenlos, ohne Konto und ohne Werbung. Die App ist für Tablets gemacht und läuft
+        auch auf dem Smartphone.</p>
+      <p>Scorly für iPhone und iPad gibt es <a
+        href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567">im App Store</a>
+        als <em>Scorly: Notenblatt-Reader</em>: ebenfalls kostenlos, ohne Konto und ohne Kauf.</p>
+      <a class="listed" href="https://alternativeto.net/software/scorly/about/?utm_source=badge&amp;utm_medium=referral"><picture>
+        <source srcset="alternativeto-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="alternativeto-light.svg" width="183" height="62" alt="Scorly bei AlternativeTo">
+      </picture></a>
+    </section>
+    <section class="info">
+      <h2>Support</h2>
+      <p>Fragen, Fehler und Wünsche gehen an <a
+        href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>. Gelesen werden sie von der
+        Person, die die App entwickelt.</p>
+    </section>
+    </div>
+  </div>
 
-<h2>Was sie bewusst nicht kann</h2>
-
-<p>Kein Metronom, kein Stimmgerät, keine Audiowiedergabe, keine Notenerkennung und kein
-Transponieren. Keine Indizierung von Ordnern und keine Bearbeitung des Notentexts. Weniger
-können, das aber zuverlässig, darum geht es: Eine Partitur, die sich nicht öffnet, würde vor
-Publikum versagen.</p>
-
-<h2>Wo es Scorly gibt</h2>
-
-<p>Scorly für Android gibt es
-<a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android">bei Google
-Play</a>: kostenlos, ohne Konto und ohne Werbung. Die App ist für Tablets gemacht und läuft auch
-auf dem Smartphone.</p>
-
-<p>Scorly für iPhone und iPad gibt es
-<a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567">im App Store</a> als
-<em>Scorly: Notenblatt-Reader</em>: ebenfalls kostenlos, ohne Konto und ohne Kauf.</p>
-
-<p class="listed"><a href="https://alternativeto.net/software/scorly/about/?utm_source=badge&amp;utm_medium=referral"><picture>
-  <source srcset="alternativeto-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="alternativeto-light.svg" width="183" height="62" alt="Scorly bei AlternativeTo">
-</picture></a></p>
-
-<h2>Support</h2>
-
-<p>Fragen, Fehler und Wünsche gehen an <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>.
-Gelesen werden sie von der Person, die die App entwickelt.</p>
+  <section class="wrap closing">
+    <h2 class="title">Gemacht für alle, die im Stehen spielen</h2>
+    <p>Die App ist dafür gemacht, vor Publikum, im Dunkeln und ohne freie Hand benutzt zu werden. Die
+      Bedienelemente sind groß genug, um sie ohne Hinsehen zu treffen, das dunkle Erscheinungsbild
+      wurde zuerst gestaltet und nicht nachträglich ergänzt, und die Seite selbst ist es, die den
+      Notenständer beleuchtet.</p>
+    <div class="get">
+      <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img class="play" src="google-play-badge.png" width="180" height="70" alt="Google Play"></a>
+      <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="apple" src="app-store-badge.svg" width="140" height="47" alt="App Store"></a>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  <a href="privacy.html">Datenschutzerklärung (Englisch)</a>
-  <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>
-  <p class="langs"><a href="./" lang="en" hreflang="en">English</a>
-  <a href="hu" lang="hu" hreflang="hu">Magyar</a>
-  <a href="de" lang="de" hreflang="de">Deutsch</a>
-  <a href="es" lang="es" hreflang="es">Español</a>
-  <a href="ro" lang="ro" hreflang="ro">Română</a></p>
-  <p class="legal">Google Play und das Google Play-Logo sind Marken von Google LLC. Apple, das Apple-Logo, iPhone
-  und iPad sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen
-  eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc.</p>
+  <div class="wrap">
+    <nav>
+      <a href="privacy.html">Datenschutzerklärung (Englisch)</a>
+      <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>
+    </nav>
+    <nav class="langs">
+      <a href="./" lang="en" hreflang="en">English</a>
+      <a href="hu" lang="hu" hreflang="hu">Magyar</a>
+      <a href="de" lang="de" hreflang="de">Deutsch</a>
+      <a href="es" lang="es" hreflang="es">Español</a>
+      <a href="ro" lang="ro" hreflang="ro">Română</a>
+    </nav>
+    <p class="legal"><span>Google Play und das Google Play-Logo sind Marken von Google LLC. Apple, das Apple-Logo, iPhone
+      und iPad sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen
+      eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc.</span></p>
+  </div>
 </footer>
 
-</div>
 </body>
 </html>

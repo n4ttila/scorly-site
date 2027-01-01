@@ -28,7 +28,9 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#372821">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,110 +62,192 @@
 </script>
 </head>
 <body>
-<div class="page">
 
-<header>
-  <img class="logo" src="icon.svg" width="72" height="72" alt="">
-  <h1 class="wordmark">Scorly</h1>
-  <p class="tagline">Olvasd a meglévő PDF-kottáidat. Jelölj bennük, és játssz kottaállványról.</p>
+<header class="wrap bar">
+  <a class="brand" href="#top"><img src="icon.svg" width="36" height="36" alt="">Scorly</a>
+  <nav>
+    <a href="#what">Mit tud</a>
+    <a href="mailto:support@scorlyapp.com">Támogatás</a>
+  </nav>
 </header>
 
 <main>
 
-<p class="lede">A Scorly kottaolvasó Androidra, iPadre és iPhone-ra. Importálod a már meglévő kottáid PDF-jeit
-és fényképeit, sorrendbe teszed őket, és játék közben kottaállványról olvasod.</p>
+  <section class="wrap hero" id="top">
+    <p class="kicker">PDF-kottaolvasó Androidra, iPadre és iPhone-ra</p>
+    <h1 class="long">Olvasd a meglévő PDF-kottáidat. Jelölj bennük, és játssz kottaállványról.</h1>
+    <p class="lede">A Scorly kottaolvasó Androidra, iPadre és iPhone-ra. Importálod a már meglévő kottáid PDF-jeit
+      és fényképeit, sorrendbe teszed őket, és játék közben kottaállványról olvasod.</p>
+    <div class="get">
+      <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img class="play" src="google-play-badge.png" width="180" height="70" alt="Google Play"></a>
+      <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="apple" src="app-store-badge.svg" width="140" height="47" alt="App Store"></a>
+    </div>
+    <figure class="device">
+      <div class="bezel"><img src="img/two-pages-1200.webp" width="2200" height="1650"
+        srcset="img/two-pages-1200.webp 1200w, img/two-pages-2200.webp 2200w"
+        sizes="(min-width: 1168px) 1098px, calc(100vw - 70px)"
+        alt="Két oldal egymás mellett"></div>
+      <figcaption><strong>Két oldal egymás mellett.</strong> Kapcsold be, és egy elég széles képernyő egyetlen
+        oldalként mutatja az oldalpárt: egy lapozás mindkettőt viszi.</figcaption>
+    </figure>
+  </section>
 
-<p>Nem katalógus, és kottát sem árul. Minden azért van a könyvtáradban, mert te tetted oda.</p>
+  <section class="features" id="what">
+    <div class="wrap">
 
-<div class="get">
-  <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img
-    src="google-play-badge.png" width="200" height="77" alt="Google Play"></a>
-  <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="app-store"
-    src="app-store-badge.svg" width="156" height="52" alt="App Store"></a>
-</div>
+    <div class="split lead">
+      <h2 class="title">Mit tud</h2>
+      <div class="first">
+        <h3>Olvasás, nem böngészés.</h3>
+        <p>Teljes képernyő, ébren tartott kijelző, lapozás koppintással, billentyűzettel vagy
+          Bluetooth-os lapozópedállal.</p>
+      </div>
+    </div>
 
-<h2>Mit tud</h2>
+    <div class="cards">
+      <article class="card">
+        <img class="shot" src="img/annotations.webp" width="1040" height="1144" loading="lazy"
+          alt="Jelölés">
+        <div class="item">
+          <h3>Jelölés.</h3>
+          <p>Toll, kiemelő és radír: az oldalra írsz, a jelek pedig mellette tárolódnak. Az importált
+            fájl soha nem íródik felül.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="img/sticky-note.webp" width="1040" height="1144" loading="lazy"
+          alt="Cetlik">
+        <div class="item">
+          <h3>Cetlik.</h3>
+          <p>Tűzz egy cetlit pontosan arra a helyre az oldalon, amelyről szól, írj rá kézzel vagy
+            gépelve, és csukd össze akkora jellé, amely elfér a kottaképen.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="img/setlist.webp" width="1040" height="1144" loading="lazy"
+          alt="Setlisták">
+        <div class="item">
+          <h3>Setlisták.</h3>
+          <p>Tedd a darabokat átgondolt sorrendbe, játszd végig őket egyhuzamban, és zárold a
+            setlistát, hogy a színpadon véletlenül se változhasson. Minden setlistának saját
+            színpadi lapja van a sorrendhez, a húzásokhoz vagy a kézbe kapott műsorhoz.</p>
+        </div>
+      </article>
+    </div>
 
-<ul>
-  <li><strong>A könyvtárad, a saját eszközödön.</strong> Importálj PDF-eket és fényképeket, olvass be oldalakat a kamerával, vagy ossz meg egy kottát a
-    Scorlyval egy másik appból. A Scorly minden fájlt a saját tárhelyére másol, így semmi sem romlik
-    el, amikor rendet raksz a Letöltések mappában, vagy áthelyezel egy dokumentumot.</li>
-  <li><strong>Címkék.</strong> Csoportosítsd a darabokat a magad módján – esküvői lista, keddi trió, amit még tanulsz –, és
-    szűrd a könyvtárat vagy a setlistáidat egyetlen koppintással.</li>
-  <li><strong>Olvasás, nem böngészés.</strong> Teljes képernyő, ébren tartott kijelző, lapozás koppintással, billentyűzettel vagy Bluetooth-os
-    lapozópedállal.</li>
-  <li><strong>Két oldal egymás mellett.</strong> Kapcsold be, és egy elég széles képernyő egyetlen oldalként mutatja az oldalpárt: egy lapozás
-    mindkettőt viszi.</li>
-  <li><strong>Jelölés.</strong> Toll, kiemelő és radír: az oldalra írsz, a jelek pedig mellette tárolódnak. Az importált fájl
-    soha nem íródik felül.</li>
-  <li><strong>Cetlik.</strong> Tűzz egy cetlit pontosan arra a helyre az oldalon, amelyről szól, írj rá kézzel vagy gépelve, és
-    csukd össze akkora jellé, amely elfér a kottaképen.</li>
-  <li><strong>Üres vonalrendszerek.</strong> Kezdj kottát üres kottapapíron, vagy adj egy oldalt egy meglévőhöz, és írd bele magad a zenét.</li>
-  <li><strong>Setlisták.</strong> Tedd a darabokat átgondolt sorrendbe, játszd végig őket egyhuzamban, és zárold a setlistát, hogy
-    a színpadon véletlenül se változhasson. Minden setlistának saját színpadi lapja van a
-    sorrendhez, a húzásokhoz vagy a kézbe kapott műsorhoz.</li>
-  <li><strong>Kézzelfogható biztonsági mentés.</strong> Exportáld az egész könyvtáradat egyetlen fájlba, vagy mentesd a Scorlyval a saját Google
-    Drive-odra, az általad választott ütemezés szerint.</li>
-</ul>
+    <div class="split library">
+      <div class="stack">
+        <div class="item">
+          <h3>A könyvtárad, a saját eszközödön.</h3>
+          <p>Importálj PDF-eket és fényképeket, olvass be oldalakat a kamerával, vagy ossz meg egy
+            kottát a Scorlyval egy másik appból. A Scorly minden fájlt a saját tárhelyére másol, így
+            semmi sem romlik el, amikor rendet raksz a Letöltések mappában, vagy áthelyezel egy
+            dokumentumot.</p>
+        </div>
+        <div class="item">
+          <h3>Címkék.</h3>
+          <p>Csoportosítsd a darabokat a magad módján&nbsp;– esküvői lista, keddi trió, amit még
+            tanulsz&nbsp;–, és szűrd a könyvtárat vagy a setlistáidat egyetlen koppintással.</p>
+        </div>
+      </div>
+      <figure class="plates">
+        <img class="shot" src="img/library.webp" width="1040" height="914" loading="lazy"
+          alt="A könyvtárad, a saját eszközödön">
+        <img class="shot" src="img/book.webp" width="1040" height="914" loading="lazy"
+          alt="A könyvtárad, a saját eszközödön">
+        <figcaption>Nem katalógus, és kottát sem árul. Minden azért van a könyvtáradban, mert te tetted oda.</figcaption>
+      </figure>
+    </div>
 
-<div class="card">
-  <h3>Nem kell fiók</h3>
-  <p>A Scorlyban nincs regisztráció és nincs profil. A kottáid sehová sem juthatnak el, ahová nem te
-  küldted őket: a biztonsági mentés egy olyan felhőfiókba kerül, amely már a tiéd, egy olyan
-  mappába, amelyet megnyithatsz, megszámolhatsz és törölhetsz. A diagnosztika ki van kapcsolva,
-  amíg be nem kapcsolod, a kikapcsolása pedig kéri az addig elküldöttek törlését.
-  Az <a href="privacy.html">adatvédelmi szabályzat</a> (angol nyelvű) pontosan megmondja, mi
-  hagyja el az eszközt, és mikor.</p>
-</div>
+    <div class="pair">
+      <div class="item">
+        <h3>Üres vonalrendszerek.</h3>
+        <p>Kezdj kottát üres kottapapíron, vagy adj egy oldalt egy meglévőhöz, és írd bele magad a
+          zenét.</p>
+      </div>
+      <div class="item">
+        <h3>Kézzelfogható biztonsági mentés.</h3>
+        <p>Exportáld az egész könyvtáradat egyetlen fájlba, vagy mentesd a Scorlyval a saját Google
+          Drive-odra, az általad választott ütemezés szerint.</p>
+      </div>
+    </div>
 
-<h2>Állva játszó zenésznek készült</h2>
+    </div>
+  </section>
 
-<p>Az app arra készült, hogy közönség előtt, sötétben, foglalt kézzel használd. A vezérlők elég
-nagyok ahhoz, hogy odanézés nélkül is eltaláld őket, a sötét téma készült el elsőként, nem
-utólagos ráadásként, és maga a kottalap világítja meg az állványt.</p>
+  <div class="band">
+    <div class="wrap four">
+    <section class="info">
+      <h2>Nem kell fiók</h2>
+      <p>A Scorlyban nincs regisztráció és nincs profil. A kottáid sehová sem juthatnak el, ahová nem
+        te küldted őket: a biztonsági mentés egy olyan felhőfiókba kerül, amely már a tiéd, egy
+        olyan mappába, amelyet megnyithatsz, megszámolhatsz és törölhetsz. A diagnosztika ki van
+        kapcsolva, amíg be nem kapcsolod, a kikapcsolása pedig kéri az addig elküldöttek törlését.
+        Az <a href="privacy.html">adatvédelmi szabályzat</a> (angol nyelvű) pontosan megmondja, mi
+        hagyja el az eszközt, és mikor.</p>
+    </section>
+    <section class="info">
+      <h2>Amit szándékosan nem tud</h2>
+      <p>Nincs metronóm, nincs hangoló, nincs hanglejátszás, nincs kottafelismerés és nincs
+        transzponálás. Nincs mappaindexelés, és a kottakép sem szerkeszthető. Kevesebbet tudni, de
+        azt megbízhatóan: ez a lényeg. Egy kotta, amely nem nyílik meg, a közönség előtt mondana
+        csődöt.</p>
+    </section>
+    <section class="info">
+      <h2>Hol érhető el</h2>
+      <p>A Scorly Androidra <a
+        href="https://play.google.com/store/apps/details?id=com.scorlyapp.android">a Google
+        Playen</a> érhető el: ingyenes, fiók és hirdetések nélkül. Tabletre készült, és telefonon is
+        fut.</p>
+      <p>A Scorly iPhone-ra és iPadre <a
+        href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567">az App
+        Store-ban</a> érhető el <em>Scorly: Kottaolvasó</em> néven: szintén ingyenes, fiók és
+        vásárlás nélkül.</p>
+      <a class="listed" href="https://alternativeto.net/software/scorly/about/?utm_source=badge&amp;utm_medium=referral"><picture>
+        <source srcset="alternativeto-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="alternativeto-light.svg" width="183" height="62" alt="A Scorly az AlternativeTo oldalán">
+      </picture></a>
+    </section>
+    <section class="info">
+      <h2>Támogatás</h2>
+      <p>Kérdéseket, hibákat és kéréseket a <a
+        href="mailto:support@scorlyapp.com">support@scorlyapp.com</a> címre várunk. Az olvassa, aki
+        az appot írja.</p>
+    </section>
+    </div>
+  </div>
 
-<h2>Amit szándékosan nem tud</h2>
-
-<p>Nincs metronóm, nincs hangoló, nincs hanglejátszás, nincs kottafelismerés és nincs
-transzponálás. Nincs mappaindexelés, és a kottakép sem szerkeszthető. Kevesebbet tudni, de azt
-megbízhatóan: ez a lényeg. Egy kotta, amely nem nyílik meg, a közönség előtt mondana csődöt.</p>
-
-<h2>Hol érhető el</h2>
-
-<p>A Scorly Androidra
-<a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android">a Google
-Playen</a> érhető el: ingyenes, fiók és hirdetések nélkül. Tabletre készült, és telefonon is
-fut.</p>
-
-<p>A Scorly iPhone-ra és iPadre
-<a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567">az App Store-ban</a>
-érhető el <em>Scorly: Kottaolvasó</em> néven: szintén ingyenes, fiók és vásárlás nélkül.</p>
-
-<p class="listed"><a href="https://alternativeto.net/software/scorly/about/?utm_source=badge&amp;utm_medium=referral"><picture>
-  <source srcset="alternativeto-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="alternativeto-light.svg" width="183" height="62" alt="A Scorly az AlternativeTo oldalán">
-</picture></a></p>
-
-<h2>Támogatás</h2>
-
-<p>Kérdéseket, hibákat és kéréseket a <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>
- címre várunk. Az olvassa, aki az appot írja.</p>
+  <section class="wrap closing">
+    <h2 class="title">Állva játszó zenésznek készült</h2>
+    <p>Az app arra készült, hogy közönség előtt, sötétben, foglalt kézzel használd. A vezérlők elég
+      nagyok ahhoz, hogy odanézés nélkül is eltaláld őket, a sötét téma készült el elsőként, nem
+      utólagos ráadásként, és maga a kottalap világítja meg az állványt.</p>
+    <div class="get">
+      <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img class="play" src="google-play-badge.png" width="180" height="70" alt="Google Play"></a>
+      <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="apple" src="app-store-badge.svg" width="140" height="47" alt="App Store"></a>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  <a href="privacy.html">Adatvédelmi szabályzat (angolul)</a>
-  <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>
-  <p class="langs"><a href="./" lang="en" hreflang="en">English</a>
-  <a href="hu" lang="hu" hreflang="hu">Magyar</a>
-  <a href="de" lang="de" hreflang="de">Deutsch</a>
-  <a href="es" lang="es" hreflang="es">Español</a>
-  <a href="ro" lang="ro" hreflang="ro">Română</a></p>
-  <p class="legal">A Google Play és a Google Play-logó a Google LLC védjegyei. Az Apple, az Apple logó, az iPhone
-  és az iPad az Apple Inc. védjegyei, amelyek az Egyesült Államokban és más országokban és
-  régiókban vannak bejegyezve. Az App Store az Apple Inc. szolgáltatási védjegye.</p>
+  <div class="wrap">
+    <nav>
+      <a href="privacy.html">Adatvédelmi szabályzat (angolul)</a>
+      <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>
+    </nav>
+    <nav class="langs">
+      <a href="./" lang="en" hreflang="en">English</a>
+      <a href="hu" lang="hu" hreflang="hu">Magyar</a>
+      <a href="de" lang="de" hreflang="de">Deutsch</a>
+      <a href="es" lang="es" hreflang="es">Español</a>
+      <a href="ro" lang="ro" hreflang="ro">Română</a>
+    </nav>
+    <p class="legal"><span>A Google Play és a Google Play-logó a Google LLC védjegyei. Az Apple, az Apple logó, az iPhone
+      és az iPad az Apple Inc. védjegyei, amelyek az Egyesült Államokban és más országokban és
+      régiókban vannak bejegyezve. Az App Store az Apple Inc. szolgáltatási védjegye.</span></p>
+  </div>
 </footer>
 
-</div>
 </body>
 </html>

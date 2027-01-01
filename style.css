@@ -1,4 +1,4 @@
-/* Scorly — scorlyapp.com.
+/* Scorly — scorlyapp.com, every page but the homepage and its translations, which have home.css.
    Colour roles are copied from scorly-spec/design/tokens.md, which is the app's
    token sheet. They are generated from the greyed-brown seed chosen by ADR-012 —
    an accent over neutrals deliberately not derived from it — and change here only
@@ -43,16 +43,6 @@ body {
 .page { max-width: 42rem; margin: 0 auto; }
 
 header { padding: 48px 0 8px; }
-
-/* The mark carries the brand on its own: the name buys no discovery, so the
-   homepage leads with the icon rather than the wordmark alone. */
-.logo {
-  display: block;
-  width: 72px;
-  height: 72px;
-  margin: 0 0 16px;
-  border-radius: 16px;
-}
 
 .wordmark {
   font-size: 2rem;
@@ -129,27 +119,3 @@ footer {
 footer a { margin-right: 16px; }
 
 .updated { color: var(--on-surface-variant); font-size: 0.95rem; }
-
-/* The one thing a visitor may have come to do. Google's own badge, saved here
-   rather than hotlinked, since this repository loads nothing from another host.
-   The PNG carries the clear space Google asks for, so it gets no padding of its
-   own; its brand rules want it unaltered and the trademark line in the footer.
-   Apple's badge, beside it since the iOS app went live on 2026-11-05, is Apple's
-   own SVG, unaltered, with no clear space in the file: it is set at the height of
-   Google's visible badge (52px of the PNG's 77), and the PNG's own 13px margin is
-   the gap between them, which Apple's quarter-height clear space asks for. */
-.get { margin: 24px 0; display: flex; flex-wrap: wrap; align-items: center; }
-.get img { display: block; width: 200px; height: auto; margin-left: -13px; }
-.get img.app-store { width: 156px; height: 52px; margin: 0 0 0 0; }
-
-.legal { margin: 12px 0 0; font-size: 0.85rem; }
-
-/* The homepage in its five languages, each named in its own. On the homepage and
-   its four translations only: the other pages are English alone. */
-.langs { margin: 12px 0 0; }
-
-/* AlternativeTo's badge, saved here rather than hotlinked — the site says either
-   is fine, and this repository loads nothing from another host. Below the Play
-   badge and smaller than it: it says where else Scorly is listed, not where to get it. */
-.listed { margin: 16px 0; }
-.listed img { display: block; width: 183px; height: auto; }

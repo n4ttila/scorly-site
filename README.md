@@ -9,14 +9,17 @@ Pages from `main` at the repository root, with `CNAME` pointing it at the apex d
 
 | | |
 |---|---|
-| `index.html` | What Scorly is, and where to write about it |
+| `index.html` | What Scorly is, and where to write about it. How it is put together is *The homepage's design* below |
 | `hu.html`, `de.html`, `es.html`, `ro.html` | The homepage in the app's other four languages, at `scorlyapp.com/hu` and so on. The stores' own text; see *The four language pages* below |
 | `robots.txt` | Allows everything and names the sitemap. `sample-scores.html` is deliberately not disallowed here: a crawler that may not fetch it never reads its `noindex` |
 | `sitemap.xml` | The five homepages, each with the other four as its alternates, and the privacy, terms and account-deletion pages. No `lastmod`, since a stale one is worse than none. **A new page is a new entry**. Submitted to Google Search Console and Bing Webmaster Tools on 2027-01-01. Google's property is verified by a `google-site-verification` TXT record in the domain's DNS, and Bing's was imported from it: **keep that record** |
 | `privacy.html` | What leaves the device, what never does, and the complete diagnostics event list |
 | `delete-account.html` | How to delete a sync account, in the app or by email, and what outlasts it. The URL Play's account-deletion field points at |
 | `terms.html` | The terms of sharing: what may be shared by link, how a report is handled, how a takedown is contested. Both apps link to it, and the server names its version |
-| `style.css` | Colour roles copied from `scorly-spec/design/tokens.md` (greyed-brown seed over cool neutrals, `ADR-012`) |
+| `home.css` | The five homepages' styles, and only theirs. Its own copy of the colour roles, so a change in `tokens.md` is a change in both files |
+| `img/` | The app's pictures on the homepages, WebP; *The pictures* below says how they were made |
+| `fonts/` | Hanken Grotesk, the homepages' typeface: the variable font in Latin and Latin Extended, upright and italic, unaltered from `@fontsource-variable/hanken-grotesk` 6.0.2. `OFL.txt` is its licence and stays beside it. The Hungarian and Romanian pages preload Latin Extended too, since their headlines need it |
+| `style.css` | The other pages' styles. Colour roles copied from `scorly-spec/design/tokens.md` (greyed-brown seed over cool neutrals, `ADR-012`) |
 | `sample-scores.html` | Fifteen public-domain scores for testers to import, and where they came from. `noindex`, and not linked from the homepage — the link is handed out with the test invitation |
 | `google-play-badge.png` | Google's own *Get it on Google Play* badge (English, 646×250, the clear space included), saved rather than hotlinked, unaltered, with Google's trademark line in the homepage footer as its brand rules ask. |
 | `app-store-badge.svg` | Apple's own *Download on the App Store* badge (black, US-UK), downloaded from developer.apple.com on 2026-11-05 when the iOS app went live, saved rather than hotlinked and unaltered. Set at the height of Google's visible badge, with Apple's trademark lines in the homepage footer |
@@ -24,6 +27,56 @@ Pages from `main` at the repository root, with `CNAME` pointing it at the apex d
 | `review/device-names.png` | A screenshot of the iOS app's restore list, showing backups labelled by device name. Linked from Apple's request for the user-assigned-device-name entitlement (2026-10-22), which wants a public screenshot while it is reviewed; not linked from any page. Remove it once Apple has answered |
 | `card-1.png` | The picture a chat or a social site draws beside a link to any of the nine pages (their Open Graph tags), 1200×630. The same picture as a shared link's in the app: drawn by `scorly-server`'s `scripts/share-card.py --png`. A changed picture takes a new name, since a chat keeps one by its address. **Each page's `og:title` and `og:description` repeat its title and description: change them together** |
 | `scorly-sample-scores.zip` | The pack itself, 2.4 MB. Twelve Mutopia PDFs and three JPEG renders of a Mutopia page, all **Public Domain**, each page saying so in its own footer |
+
+## The homepage's design — 2027-01-01
+
+Chosen by the user from six directions: a large headline, pictures of the app on the way down, and
+**a short page that still has the main features**. The approved boards are the fourth row of the
+design canvas, `https://claude.ai/artifact/HuLz13UNhHN8XcmgAbCUUm`. One markup serves the five
+languages; a change to the layout is made in all five files. Light and dark follow the visitor's own
+preference.
+
+**The `h1` is the tagline**, and the wordmark is a line in the bar; the line above the headline is the
+page's title without the name. **Nothing at the top says *free* or *no account***: both end with the
+subscription, so they stand only in the two paragraphs further down that already said them.
+
+**The words are the old page's, all of them.** What is added to the English page comes from the store
+screenshots' captions (*Two pages side by side.*, *Only the music you own.*, *A piece from a book.*) and,
+as the closing headline, from *Where it is*. The captions exist in English only, so the translations use
+their own sentences instead: *Two pages side by side*, an item of its own there, is the caption of the
+first picture; *It is not a catalogue* stands under the library's; *Built for a musician who is standing
+up* closes the page. Only the pictures' `alt` texts on the English page are new.
+
+**The translations' headline is set smaller** (`h1.long`), being two sentences.
+
+### The pictures
+
+**From both apps** (the user, 2027-01-01): the iPad for the spread, the annotations and the sticky note,
+Android for the setlist and the library pair. The page does not say which is which.
+
+Taken 2027-01-01, the same scenes as the stores' screenshots. Every score in them is public domain, as
+`scorly-android/docs/play/screenshots/README.md` records. Both are debug builds made up to a day after
+1.21.0, in which none of these screens had changed since the release:
+
+- **iPad**: Scorly Dev in the iPad Pro 13-inch (M5) simulator, iOS 26.5, light, 2064×2752;
+  `scorly-ios/docs/app-store/screenshots/README.md` has the library and the launch arguments;
+- **Android**: the `Scorly_Tablet_API36` emulator, 1600×2560, from `scorly-android`'s
+  `docs/demo/demo-library.tar`, plus *Recital Anthology* and its four pieces.
+
+Each is cut from the whole capture, width × height at left, top, so that no status bar shows:
+
+| File | From | Scene | Cut |
+|---|---|---|---|
+| `two-pages-1200.webp`, `two-pages-2200.webp` | iPad | The Beethoven sonata's first spread, landscape | whole |
+| `annotations.webp` | iPad | The Étude, annotating | 1300×1430 at 450, 1300 |
+| `sticky-note.webp` | iPad | The Étude, its note open | 1200×1320 at 750, 1400 |
+| `setlist.webp` | Android | *Spring recital*, locked, dark | 1330×1463 at 198, 40 |
+| `library.webp` | Android | The library, light, the book closed | 1320×1160 at 200, 185 |
+| `book.webp` | Android | The library, dark, the book open | 1320×1160 at 200, 185 |
+
+They show the apps in English on every page. **They go stale with the apps**: a release that changes one
+of these screens owes a new picture. Keep the file's name and size, or change `width` and `height` in
+the five pages with it.
 
 ## The title carries the words people type — revised 2026-09-22
 
@@ -38,8 +91,8 @@ preposition. **`reader` rather than `library`** matches the app's own name on Go
 the reason recorded there: *library* is what someone types when looking for music **to get**, and
 Scorly ships no content at all.
 
-The `<meta name="description">` already carried both words and is unchanged. The `h1` and the
-tagline are unchanged too — they are read by someone who has already arrived.
+The `<meta name="description">` already carried both words and is unchanged. The tagline is
+unchanged too — it is read by someone who has already arrived.
 
 ## The four language pages — added 2027-01-01
 

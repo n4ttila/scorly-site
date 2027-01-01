@@ -28,7 +28,9 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#372821">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,114 +62,193 @@
 </script>
 </head>
 <body>
-<div class="page">
 
-<header>
-  <img class="logo" src="icon.svg" width="72" height="72" alt="">
-  <h1 class="wordmark">Scorly</h1>
-  <p class="tagline">Citește partiturile PDF pe care le ai deja. Adnotează-le și cântă de la pupitru.</p>
+<header class="wrap bar">
+  <a class="brand" href="#top"><img src="icon.svg" width="36" height="36" alt="">Scorly</a>
+  <nav>
+    <a href="#what">Ce face</a>
+    <a href="mailto:support@scorlyapp.com">Asistență</a>
+  </nav>
 </header>
 
 <main>
 
-<p class="lede">Scorly este un cititor de partituri pentru Android, iPad și iPhone. Imporți PDF-urile și
-fotografiile partiturilor pe care le ai deja, le pui în ordine și le citești de pe pupitru în
-timp ce cânți.</p>
+  <section class="wrap hero" id="top">
+    <p class="kicker">Cititor de partituri PDF pentru Android, iPad și iPhone</p>
+    <h1 class="long">Citește partiturile PDF pe care le ai deja. <span class="keep">Adnotează-le</span> și cântă de la pupitru.</h1>
+    <p class="lede">Scorly este un cititor de partituri pentru Android, iPad și iPhone. Imporți PDF-urile și
+      fotografiile partiturilor pe care le ai deja, le pui în ordine și le citești de pe pupitru în
+      timp ce cânți.</p>
+    <div class="get">
+      <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img class="play" src="google-play-badge.png" width="180" height="70" alt="Google Play"></a>
+      <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="apple" src="app-store-badge.svg" width="140" height="47" alt="App Store"></a>
+    </div>
+    <figure class="device">
+      <div class="bezel"><img src="img/two-pages-1200.webp" width="2200" height="1650"
+        srcset="img/two-pages-1200.webp 1200w, img/two-pages-2200.webp 2200w"
+        sizes="(min-width: 1168px) 1098px, calc(100vw - 70px)"
+        alt="Două pagini alăturate"></div>
+      <figcaption><strong>Două pagini alăturate.</strong> Activează opțiunea și un ecran suficient de lat
+        arată cele două pagini ca una singură: o singură întoarcere le mută pe amândouă.</figcaption>
+    </figure>
+  </section>
 
-<p>Nu este un catalog și nu vinde partituri. Tot ce se află în biblioteca ta este acolo pentru că
-l-ai pus tu.</p>
+  <section class="features" id="what">
+    <div class="wrap">
 
-<div class="get">
-  <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img
-    src="google-play-badge.png" width="200" height="77" alt="Google Play"></a>
-  <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="app-store"
-    src="app-store-badge.svg" width="156" height="52" alt="App Store"></a>
-</div>
+    <div class="split lead">
+      <h2 class="title">Ce face</h2>
+      <div class="first">
+        <h3>Citit, nu răsfoit.</h3>
+        <p>Ecran complet, ecranul rămâne aprins, iar pagina se întoarce cu o atingere, de la
+          tastatură sau cu o pedală Bluetooth.</p>
+      </div>
+    </div>
 
-<h2>Ce face</h2>
+    <div class="cards">
+      <article class="card">
+        <img class="shot" src="img/annotations.webp" width="1040" height="1144" loading="lazy"
+          alt="Adnotări">
+        <div class="item">
+          <h3>Adnotări.</h3>
+          <p>Stilou, marker și radieră: scrii pe pagină, iar marcajele se păstrează alături de ea.
+            Fișierul importat nu este modificat niciodată.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="img/sticky-note.webp" width="1040" height="1144" loading="lazy"
+          alt="Notițe adezive">
+        <div class="item">
+          <h3>Notițe adezive.</h3>
+          <p>Lipește o notiță adezivă exact în locul de pe pagină la care se referă, scrie pe ea de
+            mână sau de la tastatură și închide-o până devine un semn destul de mic încât să încapă
+            printre note.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="img/setlist.webp" width="1040" height="1144" loading="lazy"
+          alt="Setlisturi">
+        <div class="item">
+          <h3>Setlisturi.</h3>
+          <p>Pune piesele în ordinea pe care o vrei, cântă-le una după alta și blochează un setlist
+            ca să nu poată fi schimbat din greșeală pe scenă. Fiecare setlist are propria foaie de
+            scenă pentru ordine, tăieturi sau programul primit.</p>
+        </div>
+      </article>
+    </div>
 
-<ul>
-  <li><strong>Biblioteca ta, pe dispozitivul tău.</strong> Importă PDF-uri și fotografii, scanează pagini cu camera sau trimite o partitură în Scorly din
-    altă aplicație. Fiecare fișier este copiat în spațiul de stocare propriu al aplicației, așa că
-    nimic nu se strică atunci când faci ordine în dosarul Descărcări sau muți un fișier.</li>
-  <li><strong>Etichete.</strong> Grupează piesele în felul tău – repertoriul pentru o nuntă, trioul de marți, ce încă înveți – și
-    filtrează biblioteca sau setlisturile cu o singură atingere.</li>
-  <li><strong>Citit, nu răsfoit.</strong> Ecran complet, ecranul rămâne aprins, iar pagina se întoarce cu o atingere, de la tastatură sau
-    cu o pedală Bluetooth.</li>
-  <li><strong>Două pagini alăturate.</strong> Activează opțiunea și un ecran suficient de lat arată cele două pagini ca una singură: o singură
-    întoarcere le mută pe amândouă.</li>
-  <li><strong>Adnotări.</strong> Stilou, marker și radieră: scrii pe pagină, iar marcajele se păstrează alături de ea. Fișierul
-    importat nu este modificat niciodată.</li>
-  <li><strong>Notițe adezive.</strong> Lipește o notiță adezivă exact în locul de pe pagină la care se referă, scrie pe ea de mână sau
-    de la tastatură și închide-o până devine un semn destul de mic încât să încapă printre note.</li>
-  <li><strong>Portative goale.</strong> Începe o partitură pe hârtie cu portative goale sau adaugă o pagină la una existentă și scrie
-    chiar tu muzica.</li>
-  <li><strong>Setlisturi.</strong> Pune piesele în ordinea pe care o vrei, cântă-le una după alta și blochează un setlist ca să nu
-    poată fi schimbat din greșeală pe scenă. Fiecare setlist are propria foaie de scenă pentru
-    ordine, tăieturi sau programul primit.</li>
-  <li><strong>O copie de rezervă pe care o poți ține în mână.</strong> Exportă întreaga bibliotecă într-un singur fișier sau activează copia de rezervă automată în
-    propriul tău Google Drive, la intervalul pe care îl alegi.</li>
-</ul>
+    <div class="split library">
+      <div class="stack">
+        <div class="item">
+          <h3>Biblioteca ta, pe dispozitivul tău.</h3>
+          <p>Importă PDF-uri și fotografii, scanează pagini cu camera sau trimite o partitură în
+            Scorly din altă aplicație. Fiecare fișier este copiat în spațiul de stocare propriu al
+            aplicației, așa că nimic nu se strică atunci când faci ordine în dosarul Descărcări sau
+            muți un fișier.</p>
+        </div>
+        <div class="item">
+          <h3>Etichete.</h3>
+          <p>Grupează piesele în felul tău&nbsp;– repertoriul pentru o nuntă, trioul de marți, ce
+            încă înveți&nbsp;– și filtrează biblioteca sau setlisturile cu o singură atingere.</p>
+        </div>
+      </div>
+      <figure class="plates">
+        <img class="shot" src="img/library.webp" width="1040" height="914" loading="lazy"
+          alt="Biblioteca ta, pe dispozitivul tău">
+        <img class="shot" src="img/book.webp" width="1040" height="914" loading="lazy"
+          alt="Biblioteca ta, pe dispozitivul tău">
+        <figcaption>Nu este un catalog și nu vinde partituri. Tot ce se află în biblioteca ta este acolo
+          pentru că l-ai pus tu.</figcaption>
+      </figure>
+    </div>
 
-<div class="card">
-  <h3>Nu ai nevoie de cont</h3>
-  <p>În Scorly nu îți faci cont și nu există profil. Muzica ta nu poate ajunge nicăieri unde nu ai
-  trimis-o tu: o copie de rezervă merge într-un cont de cloud care este deja al tău, într-un dosar
-  pe care îl poți deschide, verifica și șterge. Diagnosticarea este oprită până când o pornești,
-  iar la oprire se cere ștergerea a ceea ce a fost trimis.
-  <a href="privacy.html">Politica de confidențialitate</a> (în engleză) spune exact ce părăsește
-  dispozitivul și când.</p>
-</div>
+    <div class="pair">
+      <div class="item">
+        <h3>Portative goale.</h3>
+        <p>Începe o partitură pe hârtie cu portative goale sau adaugă o pagină la una existentă și
+          scrie chiar tu muzica.</p>
+      </div>
+      <div class="item">
+        <h3>O copie de rezervă pe care o poți ține în mână.</h3>
+        <p>Exportă întreaga bibliotecă într-un singur fișier sau activează copia de rezervă automată
+          în propriul tău Google Drive, la intervalul pe care îl alegi.</p>
+      </div>
+    </div>
 
-<h2>Creat pentru cine cântă în picioare</h2>
+    </div>
+  </section>
 
-<p>Aplicația este gândită pentru a fi folosită în public, pe întuneric, cu mâinile ocupate.
-Comenzile sunt destul de mari ca să le nimerești fără să te uiți, tema întunecată a fost
-proiectată prima, nu adăugată ulterior, iar pagina însăși este cea care luminează pupitrul.</p>
+  <div class="band">
+    <div class="wrap four">
+    <section class="info">
+      <h2>Nu ai nevoie de cont</h2>
+      <p>În Scorly nu îți faci cont și nu există profil. Muzica ta nu poate ajunge nicăieri unde nu
+        ai trimis-o tu: o copie de rezervă merge într-un cont de cloud care este deja al tău,
+        într-un dosar pe care îl poți deschide, verifica și șterge. Diagnosticarea este oprită până
+        când o pornești, iar la oprire se cere ștergerea a ceea ce a fost trimis. <a
+        href="privacy.html">Politica de confidențialitate</a> (în engleză) spune exact ce părăsește
+        dispozitivul și când.</p>
+    </section>
+    <section class="info">
+      <h2>Ce nu face, în mod deliberat</h2>
+      <p>Fără metronom, fără acordor, fără redare audio, fără recunoașterea notelor și fără
+        transpunere. Fără indexarea dosarelor și fără editarea notației. A face mai puțin, dar fără
+        greș, este esențialul: o partitură care nu s-ar deschide ar da greș în fața publicului.</p>
+    </section>
+    <section class="info">
+      <h2>Unde îl găsești</h2>
+      <p>Scorly pentru Android este <a
+        href="https://play.google.com/store/apps/details?id=com.scorlyapp.android">în Google
+        Play</a>: gratuit, fără cont și fără reclame. Este gândit pentru tabletă și funcționează și
+        pe telefon.</p>
+      <p>Scorly pentru iPhone și iPad este <a
+        href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567">în App Store</a>
+        sub numele <em>Scorly: Cititor de partituri</em>: tot gratuit, fără cont și fără achiziții.</p>
+      <a class="listed" href="https://alternativeto.net/software/scorly/about/?utm_source=badge&amp;utm_medium=referral"><picture>
+        <source srcset="alternativeto-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="alternativeto-light.svg" width="183" height="62" alt="Scorly pe AlternativeTo">
+      </picture></a>
+    </section>
+    <section class="info">
+      <h2>Asistență</h2>
+      <p>Întrebările, problemele și sugestiile se trimit la <a
+        href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>. Le citește persoana care
+        dezvoltă aplicația.</p>
+    </section>
+    </div>
+  </div>
 
-<h2>Ce nu face, în mod deliberat</h2>
-
-<p>Fără metronom, fără acordor, fără redare audio, fără recunoașterea notelor și fără transpunere.
-Fără indexarea dosarelor și fără editarea notației. A face mai puțin, dar fără greș, este
-esențialul: o partitură care nu s-ar deschide ar da greș în fața publicului.</p>
-
-<h2>Unde îl găsești</h2>
-
-<p>Scorly pentru Android este
-<a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android">în Google
-Play</a>: gratuit, fără cont și fără reclame. Este gândit pentru tabletă și funcționează și pe
-telefon.</p>
-
-<p>Scorly pentru iPhone și iPad este
-<a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567">în App Store</a> sub
-numele <em>Scorly: Cititor de partituri</em>: tot gratuit, fără cont și fără achiziții.</p>
-
-<p class="listed"><a href="https://alternativeto.net/software/scorly/about/?utm_source=badge&amp;utm_medium=referral"><picture>
-  <source srcset="alternativeto-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="alternativeto-light.svg" width="183" height="62" alt="Scorly pe AlternativeTo">
-</picture></a></p>
-
-<h2>Asistență</h2>
-
-<p>Întrebările, problemele și sugestiile se trimit la
-<a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>. Le citește persoana care
-dezvoltă aplicația.</p>
+  <section class="wrap closing">
+    <h2 class="title">Creat pentru cine cântă în picioare</h2>
+    <p>Aplicația este gândită pentru a fi folosită în public, pe întuneric, cu mâinile ocupate.
+      Comenzile sunt destul de mari ca să le nimerești fără să te uiți, tema întunecată a fost
+      proiectată prima, nu adăugată ulterior, iar pagina însăși este cea care luminează pupitrul.</p>
+    <div class="get">
+      <a href="https://play.google.com/store/apps/details?id=com.scorlyapp.android"><img class="play" src="google-play-badge.png" width="180" height="70" alt="Google Play"></a>
+      <a href="https://apps.apple.com/app/scorly-sheet-music-reader/id6822176567"><img class="apple" src="app-store-badge.svg" width="140" height="47" alt="App Store"></a>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  <a href="privacy.html">Politica de confidențialitate (în engleză)</a>
-  <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>
-  <p class="langs"><a href="./" lang="en" hreflang="en">English</a>
-  <a href="hu" lang="hu" hreflang="hu">Magyar</a>
-  <a href="de" lang="de" hreflang="de">Deutsch</a>
-  <a href="es" lang="es" hreflang="es">Español</a>
-  <a href="ro" lang="ro" hreflang="ro">Română</a></p>
-  <p class="legal">Google Play și sigla Google Play sunt mărci comerciale ale Google LLC. Apple, sigla Apple,
-  iPhone și iPad sunt mărci comerciale ale Apple Inc., înregistrate în SUA și în alte țări și
-  regiuni. App Store este o marcă de serviciu a Apple Inc.</p>
+  <div class="wrap">
+    <nav>
+      <a href="privacy.html">Politica de confidențialitate (în engleză)</a>
+      <a href="mailto:support@scorlyapp.com">support@scorlyapp.com</a>
+    </nav>
+    <nav class="langs">
+      <a href="./" lang="en" hreflang="en">English</a>
+      <a href="hu" lang="hu" hreflang="hu">Magyar</a>
+      <a href="de" lang="de" hreflang="de">Deutsch</a>
+      <a href="es" lang="es" hreflang="es">Español</a>
+      <a href="ro" lang="ro" hreflang="ro">Română</a>
+    </nav>
+    <p class="legal"><span>Google Play și sigla Google Play sunt mărci comerciale ale Google LLC. Apple, sigla Apple,
+      iPhone și iPad sunt mărci comerciale ale Apple Inc., înregistrate în SUA și în alte țări și
+      regiuni. App Store este o marcă de serviciu a Apple Inc.</span></p>
+  </div>
 </footer>
 
-</div>
 </body>
 </html>
