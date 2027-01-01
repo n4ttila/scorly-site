@@ -113,7 +113,8 @@ been read by a native speaker.
 **Written for the site, and in no listing**: the title and description; the platforms in the first
 sentence; the sentence pointing at the privacy policy; the two
 paragraphs under *Where it is*, which are `index.html`'s; the headings *Where it is* and
-*Support*; the trademark lines. The privacy policy and the other pages stay English, and each
+*Support*; the trademark lines. *Support* is *Kapcsolat* in Hungarian, never *Támogatás*, which reads as
+a request for money (the user, 2027-01-01). The privacy policy and the other pages stay English, and each
 language page says so beside its link.
 
 **Each page has one address, written four times**: its canonical link, its `og:url`, its `url` in
